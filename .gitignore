@@ -1,0 +1,28 @@
+# Local configuration and environments
+.env
+.env.*
+!.env.example
+.venv/
+.uv-cache/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Experiment data and outputs
+/data/
+/results/
+wandb/
+slurm-*.out
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store

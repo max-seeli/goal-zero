@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goal-zero"
+dynamic = ["version"]
+description = "Zero-shot RL through goal-reaching"
+readme = "README.md"
+license = "CC-BY-NC-4.0 AND MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "imageio>=2.37.0",
+    "imageio-ffmpeg>=0.6.0",
+    "matplotlib>=3.9.0",
+    "networkx==3.2.1",
+    "ogbench>=1.1.2",
+    "pandas>=2.2.3",
+    "python-dotenv>=1.0",
+    "safetensors>=0.4.4",
+    "scipy>=1.16.2",
+    "tensordict==0.10.0",
+    "torch>=2.3",
+    "tqdm",
+    "tueplots>=0.2.6",
+    "tyro>=0.9.3",
+    "wandb>=0.22.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff==0.9.6",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "metamotivo.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["metamotivo*"]
+
+[tool.ruff]
+line-length = 140
+extend-exclude = ["wandb"]
+
+[tool.ruff.lint]
+# E402: imports at the top of the files (but lazy import is useful to reduce memory use)
+# E731: Do not assign lambdas (but these are handy for functional programming, and used in tests to change logic)
+ignore = ["E402", "E731"]
+# Add import sorting to the linting
+extend-select = ["I"] # This is disabled as currently it causes different results on github and locally
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

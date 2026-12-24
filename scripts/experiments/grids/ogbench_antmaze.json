@@ -1,0 +1,44 @@
+{
+  "datasets": [
+    "antmaze-medium-stitch-v0", 
+    "antmaze-large-stitch-v0", 
+    "antmaze-giant-stitch-v0"
+  ],
+  "reward_shift": 1.0,
+  "training": {
+    "hilp": {"fixed": {"agent.train.bc_coeff": 0.3}, "grid": {"agent.train.lr_features": [0.0001, 0.00001], "agent.train.prob_random_goal": [0.375, 0.5]}},
+    "fb": {"fixed": {"agent.train.bc_coeff": 0.3}, "grid": {"agent.train.lr_b": [0.0001, 0.00001], "agent.train.ortho_coef": [100.0, 1000.0]}},
+    "td_jepa": {"fixed": {"agent.train.bc_coeff": 0.3}, "grid": {"agent.train.lr_psi": [0.0001, 0.00001], "agent.train.psi_ortho_coef": [0.1, 1.0]}},
+    "fb_pi_switch": {"grid": {"agent.train.ortho_coef": [0.0001, 0.001], "agent.train.high_alpha": [0.03, 0.1]}},
+    "mqe": {
+      "fixed": {"agent.train.diag_backup": 0.3, "agent.train.actor_random_goal_prob": 0.5},
+      "grid": {"agent.train.alpha": [0.03, 0.1]}
+    },
+    "gas": {"grid": {"agent.train.alpha": [0.1, 1.0], "agent.train.horizon": [8, 16]}},
+    "crl": {
+      "fixed": {"agent.train.actor_random_goal_prob": 0.5},
+      "grid": {"agent.train.alpha": [0.03, 0.1], "agent.model.archi.critic.num_parallel": [2, 5]}
+    }
+  },
+  "dataset_overrides": {
+    "antmaze-giant-stitch-v0": {
+      "fb_pi_switch": {"agent.train.discount": 0.995, "data.future": 0.995}
+    }
+  },
+  "planning": {
+    "mqe": {
+      "planner.mode": ["temporal_constant", "temporal_interpolated"],
+      "graph.horizon": [48, 64],
+      "reward_model.bandwidth": [8.0, 16.0]
+    },
+    "gas": {
+      "planner.mode": ["temporal_constant", "temporal_interpolated"],
+      "reward_model.bandwidth": [0.5, 1.0]
+    },
+    "crl": {
+      "planner.mode": ["temporal_constant", "temporal_interpolated"],
+      "graph.horizon": [1000, 1500],
+      "reward_model.bandwidth": [32.0, 64.0]
+    }
+  }
+}
